@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study or Learn These Topics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .header-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 25px -5px rgb(99 102 241 / 0.3);
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        @keyframes rotateSlow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes rotateMedium {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes rotateFast {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+
+        .slow {
+            animation: rotateSlow 35s linear infinite;
+        }
+
+        .medium {
+            animation: rotateMedium 20s linear infinite;
+        }
+
+        .fast {
+            animation: rotateFast 12s linear infinite;
+        }
+
+        /* Mobile improvements */
+        @media (max-width: 640px) {
+            .header-font {
+                font-size: 2.25rem;
+                line-height: 1.1;
+            }
+
+            .card h3 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <!-- HOME PAGE -->
+    <div id="home" class="min-h-screen pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+            <!-- Header -->
+            <div class="text-center mb-10 sm:mb-14">
+                <h1 class="header-font text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-tight">
+                    Study or Learn<br>These Topics
+                </h1>
+                <p class="mt-4 text-lg sm:text-xl text-slate-400 px-4">
+                    Tap any card to explore
+                </p>
+            </div>
+
+            <!-- Topics Grid -->
+            <div id="cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 px-2">
+                <!-- Cards populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CELEBRATION PAGE -->
+    <div id="celebration"
+        class="hidden fixed inset-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 flex items-center justify-center overflow-hidden">
+
+        <!-- Confetti Canvas -->
+        <canvas id="confetti" class="absolute inset-0 pointer-events-none z-50"></canvas>
+
+        <!-- Rotating Shapes -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div
+                class="shape slow top-8 left-6 sm:left-12 w-40 h-40 sm:w-64 sm:h-64 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full">
+            </div>
+            <div
+                class="shape medium top-1/3 right-8 sm:right-16 w-36 h-36 sm:w-52 sm:h-52 bg-gradient-to-br from-cyan-400 to-blue-500 rotate-45">
+            </div>
+            <div
+                class="shape fast bottom-20 left-1/4 w-0 h-0 border-l-[60px] border-l-transparent border-r-[60px] border-r-transparent border-b-[100px] sm:border-b-[160px] border-b-amber-400">
+            </div>
+            <div
+                class="shape slow bottom-12 right-1/3 w-52 h-52 sm:w-72 sm:h-72 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full">
+            </div>
+            <div
+                class="shape medium top-1/4 right-1/4 w-32 h-32 sm:w-40 sm:h-40 bg-gradient-to-br from-rose-400 to-violet-500 rotate-12">
+            </div>
+            <div class="shape fast text-7xl sm:text-9xl bottom-1/3 left-1/3">⭐</div>
+        </div>
+
+        <div class="relative z-10 text-center px-5 max-w-lg">
+            <div class="mb-8 flex justify-center">
+                <div
+                    class="inline-flex items-center gap-3 sm:gap-4 bg-white/10 backdrop-blur-3xl px-8 sm:px-12 py-5 sm:py-7 rounded-3xl border border-white/20">
+                    <span class="text-4xl sm:text-5xl">🎉</span>
+                    <h1 class="header-font text-6xl sm:text-7xl md:text-8xl font-bold tracking-tighter">namit hijdoi
+                    </h1>
+                    <span class="text-4xl sm:text-5xl">🎉</span>
+                </div>
+            </div>
+
+            <p class="text-2xl sm:text-3xl font-medium text-white/90 mb-10 leading-tight">
+                Surprise Unlocked!<br>
+                Every topic leads here 🎊
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center px-4">
+                <button onclick="launchMoreConfetti()"
+                    class="px-8 py-5 bg-white/10 hover:bg-white/20 border border-white/30 rounded-3xl text-lg font-semibold flex items-center justify-center gap-3">
+                    🎊 More Confetti
+                </button>
+                <button onclick="goBack()"
+                    class="px-8 py-5 bg-white text-slate-900 rounded-3xl text-lg font-semibold hover:shadow-2xl">
+                    ← Back to Topics
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const topics = [
+            "Intro to Probability",
+            "Conditional Probability",
+            "Bayes’ Theorem",
+            "Simulation Problems using NumPy Arrays",
+            "Numpy",
+            "Probability Distribution",
+            "Central Limit Theorem",
+            "Hypothesis Testing",
+            "One Sample Test and Two Sample Test",
+            "Covariance, Correlation, and Chi-Square Test",
+            "Simulation Problem Final",
+            "Simulation Problem Final Solution",
+            "Google Colab Notebook Link",
+            "Dataset Link"
+        ];
+
+        function createCards() {
+            const container = document.getElementById('cards');
+            container.innerHTML = '';
+
+            topics.forEach((topic, index) => {
+                const card = document.createElement('div');
+                card.className = `card bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 cursor-pointer group h-full`;
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center bg-indigo-600 text-white font-bold rounded-2xl text-base sm:text-lg flex-shrink-0">
+                            ${index + 1}
+                        </span>
+                        ${index === 3 || index === 4 ?
+                        `<span class="text-xs bg-emerald-500 text-black px-3 py-1 rounded-full font-medium whitespace-nowrap">★ Highlighted</span>` : ''}
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-semibold leading-tight group-hover:text-indigo-300 min-h-[72px]">
+                        ${topic}
+                    </h3>
+                    <div class="mt-8 text-xs uppercase tracking-widest text-white/50 flex items-center gap-2">
+                        Tap to explore 
+                        <span class="text-2xl group-hover:translate-x-2 inline-block transition-transform">→</span>
+                    </div>
+                `;
+
+                card.onclick = () => showCelebration();
+                container.appendChild(card);
+            });
+        }
+
+        // Confetti System
+        let canvas, ctx, particles = [];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 13 + 7;
+                this.speedX = Math.random() * 4.5 - 2.2;
+                this.speedY = Math.random() * 8 + 6;
+                this.color = `hsl(${Math.random() * 360}, 100%, 68%)`;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 14 - 7;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+                this.speedY += 0.17;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function initConfetti() {
+            canvas = document.getElementById('confetti');
+            ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            particles = [];
+            for (let i = 0; i < 380; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update();
+                    particles[i].draw();
+                    if (particles[i].y < canvas.height + 80) alive = true;
+                    else particles.splice(i, 1);
+                }
+
+                if (Math.random() > 0.75) {
+                    for (let i = 0; i < 20; i++) particles.push(new Particle());
+                }
+
+                if (alive) requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function launchMoreConfetti() {
+            for (let i = 0; i < 250; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function showCelebration() {
+            document.getElementById('home').classList.add('hidden');
+            const celeb = document.getElementById('celebration');
+            celeb.classList.remove('hidden');
+            initConfetti();
+        }
+
+        function goBack() {
+            document.getElementById('celebration').classList.add('hidden');
+            document.getElementById('home').classList.remove('hidden');
+        }
+
+        // Initialize
+        window.onload = () => {
+            createCards();
+            console.log("%c✅ Mobile-optimized Probability Course Website Ready!", "color:#6366f1; font-size:15px");
+        };
+    </script>
+</body>
+
+</html>
